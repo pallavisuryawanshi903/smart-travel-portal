@@ -1,0 +1,35 @@
+
+.about-page {
+    padding: 60px 8%;
+    text-align: center;
+    background: #f0fafa;
+    min-height: 70vh;
+}
+
+.about-page h1 {
+    color: #087f8c;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.about-page p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.about-section {
+    margin-top: 35px;
+}
+
+.about-section h2 {
+    color: #183b3d;
+    margin-bottom: 15px;
+}
+
+.about-section ul {
+    display: inline-block;
+    text-align: left;
+    line-height: 2;
+    color: #555;
+}

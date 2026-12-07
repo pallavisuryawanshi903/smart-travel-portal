@@ -1,72 +1,138 @@
 
+/* HEADER */
+
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 18px 7%;
-    background-color: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    flex-wrap: wrap;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(7, 59, 58, 0.09);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
+/* LOGO */
+
 .logo {
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 27px;
+    font-weight: 800;
     color: #087f8c;
+    letter-spacing: -0.5px;
+    cursor: pointer;
 }
 
 .logo span {
     color: #f4a261;
 }
 
+/* NAVIGATION */
+
 .navbar {
     display: flex;
-    gap: 28px;
+    gap: 32px;
     align-items: center;
 }
 
 .navbar a {
+    position: relative;
     text-decoration: none;
-    color: #333333;
+    color: #183b3d;
     font-size: 16px;
-    font-weight: 500;
-    transition: 0.3s;
+    font-weight: 600;
+    padding: 8px 0;
+    transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    left: 0;
+    bottom: 0;
+    background: #00a896;
+    border-radius: 5px;
+    transition: width 0.3s ease;
 }
 
 .navbar a:hover {
-    color: #087f8c;
+    color: #00a896;
 }
 
-/* Tablet */
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+    display: none;
+    background: #087f8c;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* TABLET AND MOBILE */
+
 @media (max-width: 768px) {
-    .header {
-        flex-direction: column;
-        gap: 18px;
-        padding: 18px 4%;
-    }
 
-    .navbar {
+    .header {
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-    .header {
-        padding: 15px 3%;
+        padding: 15px 5%;
     }
 
     .logo {
-        font-size: 22px;
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     .navbar {
-        gap: 12px;
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 0 10px;
+    }
+
+    .navbar.open {
+        display: flex;
     }
 
     .navbar a {
-        font-size: 14px;
+        font-size: 16px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding: 14px 4%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .menu-toggle {
+        font-size: 21px;
+        padding: 7px 11px;
+    }
+
+    .navbar {
+        gap: 16px;
     }
 }

@@ -1,0 +1,47 @@
+
+.view-details-btn {
+    display: inline-block;
+    background: #087f8c;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.view-details-btn:hover {
+    background: #f4a261;
+    color: white;
+}
+
+
+/* DAY 31 - RESPONSIVE DESTINATION CARD */
+
+@media (max-width: 768px) {
+    .place-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .place-image img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .place-details {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .place-image img {
+        height: 190px;
+    }
+
+    .place-details h3 {
+        font-size: 20px;
+    }
+}

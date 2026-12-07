@@ -8,7 +8,12 @@ const destinations = [
         price: 25000,
         duration: "5 Days",
         rating: 4.8,
-        image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700"
+        image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700",
+        description: "Explore beautiful beaches, temples, green rice terraces and peaceful landscapes in Bali.",
+        attractions: ["Uluwatu Temple", "Kuta Beach", "Ubud Monkey Forest", "Tegallalang Rice Terraces"],
+        bestTime: "April to October",
+        estimatedBudget: "₹25,000 - ₹35,000 per person",
+        travelInfo: "Fly to Ngurah Rai International Airport. Local taxis and private transport are available."
     },
     {
         id: 2,
@@ -18,7 +23,12 @@ const destinations = [
         price: 45000,
         duration: "6 Days",
         rating: 4.9,
-        image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700"
+        image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700",
+        description: "Discover the beauty of Paris, famous for its romantic atmosphere, art, fashion and architecture.",
+        attractions: ["Eiffel Tower", "Louvre Museum", "Notre-Dame Cathedral", "Arc de Triomphe"],
+        bestTime: "April to June and September to October",
+        estimatedBudget: "₹45,000 - ₹65,000 per person",
+        travelInfo: "Fly to Charles de Gaulle Airport. Use the Metro, buses and trains to explore the city."
     },
     {
         id: 3,
@@ -28,7 +38,12 @@ const destinations = [
         price: 55000,
         duration: "7 Days",
         rating: 4.9,
-        image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700"
+        image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700",
+        description: "Enjoy breathtaking mountain views, beautiful lakes, snow-covered peaks and peaceful villages.",
+        attractions: ["Jungfraujoch", "Matterhorn", "Lake Geneva", "Mount Titlis"],
+        bestTime: "June to September and December to March",
+        estimatedBudget: "₹55,000 - ₹80,000 per person",
+        travelInfo: "Fly to Zurich or Geneva Airport. Trains are a convenient way to explore Switzerland."
     },
     {
         id: 4,
@@ -38,7 +53,12 @@ const destinations = [
         price: 12000,
         duration: "4 Days",
         rating: 4.7,
-        image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700"
+        image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700",
+        description: "Experience sunny beaches, Portuguese architecture, delicious food and exciting nightlife.",
+        attractions: ["Baga Beach", "Calangute Beach", "Fort Aguada", "Basilica of Bom Jesus"],
+        bestTime: "November to February",
+        estimatedBudget: "₹12,000 - ₹18,000 per person",
+        travelInfo: "Reach Goa by train, bus or flight. Local taxis and rental scooters are popular transport options."
     },
     {
         id: 5,
@@ -48,7 +68,12 @@ const destinations = [
         price: 35000,
         duration: "5 Days",
         rating: 4.6,
-        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700"
+        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700",
+        description: "Explore modern skyscrapers, luxury shopping malls, desert adventures and beautiful beaches.",
+        attractions: ["Burj Khalifa", "Dubai Mall", "Palm Jumeirah", "Dubai Marina"],
+        bestTime: "November to March",
+        estimatedBudget: "₹35,000 - ₹50,000 per person",
+        travelInfo: "Fly to Dubai International Airport. Metro, buses and taxis are available. A valid visa may be required."
     },
     {
         id: 6,
@@ -58,8 +83,100 @@ const destinations = [
         price: 18000,
         duration: "5 Days",
         rating: 4.8,
-        image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700"
-    }
+        image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700",
+        description: "Enjoy snow-covered mountains, beautiful valleys, adventure activities and peaceful nature.",
+        attractions: ["Solang Valley", "Rohtang Pass", "Hadimba Temple", "Old Manali"],
+        bestTime: "March to June and December to February",
+        estimatedBudget: "₹18,000 - ₹25,000 per person",
+        travelInfo: "Travel by bus or car from nearby cities. The nearest major airport is Bhuntar Airport."
+    },
+    {
+        id: 7,
+        name: "Maldives",
+        country: "Maldives",
+        category: "Beach",
+        price: 60000,
+        duration: "6 Days",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700",
+        description: "Enjoy crystal-clear water, beautiful beaches and relaxing island resorts.",
+        attractions: ["Male City", "Maafushi Island", "Biyadhoo Island", "Banana Reef"],
+        bestTime: "November to April",
+        estimatedBudget: "₹60,000 - ₹85,000 per person",
+        travelInfo: "Fly to Velana International Airport. Speedboats and ferries connect different islands."
+    },
+    {
+        id: 8,
+        name: "London",
+        country: "United Kingdom",
+        category: "City",
+        price: 50000,
+        duration: "5 Days",
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=700",
+        description: "Explore famous landmarks, historic buildings, museums and beautiful city views.",
+        attractions: ["Big Ben", "London Eye", "Tower Bridge", "Buckingham Palace"],
+        bestTime: "May to September",
+        estimatedBudget: "₹50,000 - ₹75,000 per person",
+        travelInfo: "Fly to Heathrow or Gatwick Airport. The Underground and buses are convenient for city travel."
+    },
+    {
+        id: 9,
+        name: "Kashmir",
+        country: "India",
+        category: "Mountain",
+        price: 22000,
+        duration: "6 Days",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=700",
+        description: "Experience beautiful mountains, scenic valleys, peaceful lakes and gardens.",
+        attractions: ["Dal Lake", "Gulmarg", "Pahalgam", "Mughal Gardens"],
+        bestTime: "March to October",
+        estimatedBudget: "₹22,000 - ₹30,000 per person",
+        travelInfo: "Fly to Srinagar Airport. Taxis and local transport are available to visit nearby destinations."
+    },
+    {
+        id: 10,
+        name: "Santorini",
+        country: "Greece",
+        category: "Beach",
+        price: 65000,
+        duration: "7 Days",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700",
+        description: "Discover stunning sea views, white architecture, blue domes and beautiful sunsets.",
+        attractions: ["Oia Village", "Fira Town", "Red Beach", "Akrotiri Archaeological Site"],
+        bestTime: "April to October",
+        estimatedBudget: "₹65,000 - ₹90,000 per person",
+        travelInfo: "Fly to Santorini Airport or travel by ferry from Athens. Local buses and taxis are available."
+    },
+    {
+        id: 11,
+        name: "Singapore",
+        country: "Singapore",
+        category: "City",
+        price: 40000,
+        duration: "5 Days",
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700",
+        description: "Explore beautiful gardens and modern attractions.",
+        attractions: ["Marina Bay Sands", "Gardens by the Bay"],
+        bestTime: "February to April",
+        estimatedBudget: "₹40,000 - ₹50,000",
+        travelInfo: "Fly to Singapore Changi Airport."
+    },
+
+    {
+    id: 12,
+    name: "Auli",
+    country: "India",
+    category: "Mountain",
+    price: 22000,
+    duration: "5 Days",
+    rating: 4.9,
+    image: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=700",
+    description: "Experience breathtaking Himalayan views, snow-covered mountains and exciting skiing adventures in Auli."
+}
 ];
 
 export default destinations;

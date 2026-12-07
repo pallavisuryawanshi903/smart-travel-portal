@@ -1,56 +1,74 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import destinations from "../data/destinations";
+import DestinationList from "../components/DestinationList";
 import "../styles/Destinations.css";
 
 function Destinations() {
-
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
+    const [budget, setBudget] = useState("All");
 
+    // Load favorite IDs from localStorage
     const [favorites, setFavorites] = useState(() => {
-        return JSON.parse(localStorage.getItem("favorites")) || [];
+        const saved = JSON.parse(localStorage.getItem("favorites")) || [];
+
+        // Convert old saved objects into IDs
+        return saved
+            .map((item) =>
+                typeof item === "object" && item !== null
+                    ? Number(item.id)
+                    : Number(item)
+            )
+            .filter(Number.isFinite);
     });
 
+    // Save favorite IDs in localStorage
+    useEffect(() => {
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+    }, [favorites]);
+
     const toggleFavorite = (place) => {
-        let updatedFavorites;
+        const placeId = Number(place.id);
 
-        const alreadyFavorite = favorites.some(
-            (item) => item.id === place.id
-        );
+        setFavorites((previousFavorites) => {
+            if (previousFavorites.includes(placeId)) {
+                return previousFavorites.filter((id) => id !== placeId);
+            }
 
-        if (alreadyFavorite) {
-            updatedFavorites = favorites.filter(
-                (item) => item.id !== place.id
-            );
-        } else {
-            updatedFavorites = [...favorites, place];
-        }
-
-        setFavorites(updatedFavorites);
-        localStorage.setItem(
-            "favorites",
-            JSON.stringify(updatedFavorites)
-        );
+            return [...previousFavorites, placeId];
+        });
     };
 
     const filteredDestinations = destinations.filter((place) => {
+        const searchText = search.toLowerCase().trim();
+
         const matchesSearch =
-            place.name.toLowerCase().includes(search.toLowerCase()) ||
-            place.country.toLowerCase().includes(search.toLowerCase());
+            place.name.toLowerCase().includes(searchText) ||
+            place.country.toLowerCase().includes(searchText) ||
+            (place.location || "").toLowerCase().includes(searchText);
 
         const matchesCategory =
             category === "All" || place.category === category;
 
-        return matchesSearch && matchesCategory;
+        const matchesBudget =
+            budget === "All" || place.price <= Number(budget);
+
+        return matchesSearch && matchesCategory && matchesBudget;
     });
 
     return (
         <div className="destinations-page">
 
             <section className="destination-hero">
-                <h1>Explore Beautiful Destinations</h1>
-                <p>Discover amazing places and plan your next adventure.</p>
+                <div className="destination-hero-content">
+                    <span>EXPLORE BEAUTIFUL PLACES</span>
+                    <h1>Discover Amazing Destinations</h1>
+                    <p>
+                        Explore breathtaking places and plan your next
+                        unforgettable adventure.
+                    </p>
+                </div>
             </section>
 
             <section className="destination-content">
@@ -79,75 +97,36 @@ function Destinations() {
                         <option value="Mountain">Mountain</option>
                     </select>
 
-                </div>
-
-                <div className="destination-list">
-
-                    {filteredDestinations.length > 0 ? (
-                        filteredDestinations.map((place) => {
-
-                            const isFavorite = favorites.some(
-                                (item) => item.id === place.id
-                            );
-
-                            return (
-                                <div className="place-card" key={place.id}>
-
-                                    <div className="place-image">
-                                        <img src={place.image} alt={place.name} />
-
-                                        <span className="place-rating">
-                                            ⭐ {place.rating}
-                                        </span>
-
-                                        <button
-                                            className="favorite-btn"
-                                            type="button"
-                                            onClick={() => toggleFavorite(place)}
-                                        >
-                                            {isFavorite ? "❤️" : "🤍"}
-                                        </button>
-                                    </div>
-
-                                    <div className="place-details">
-
-                                        <span className="place-category">
-                                            {place.category}
-                                        </span>
-
-                                        <h3>{place.name}, {place.country}</h3>
-
-                                        <div className="place-meta">
-                                            <span>📅 {place.duration}</span>
-                                            <span>📍 {place.country}</span>
-                                        </div>
-
-                                        <div className="place-bottom">
-                                            <div>
-                                                <small>Starting from</small>
-                                                <h3>₹{place.price.toLocaleString("en-IN")}</h3>
-                                            </div>
-
-                                            <button type="button">
-                                                Explore More →
-                                            </button>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            );
-                        })
-                    ) : (
-                        <div className="no-results">
-                            <h3>No destinations found!</h3>
-                            <p>Try searching with another destination.</p>
-                        </div>
-                    )}
+                    <select
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
+                    >
+                        <option value="All">All Budgets</option>
+                        <option value="20000">Under ₹20,000</option>
+                        <option value="40000">Under ₹40,000</option>
+                        <option value="60000">Under ₹60,000</option>
+                    </select>
 
                 </div>
+
+                <p className="result-count">
+                    Showing {filteredDestinations.length} destinations
+                </p>
+
+                {filteredDestinations.length > 0 ? (
+                    <DestinationList
+                        destinations={filteredDestinations}
+                        favorites={favorites}
+                        toggleFavorite={toggleFavorite}
+                    />
+                ) : (
+                    <div className="no-results">
+                        <h3>😔 No Destinations Found!</h3>
+                        <p>Try another search or change your filters.</p>
+                    </div>
+                )}
 
             </section>
-
         </div>
     );
 }
